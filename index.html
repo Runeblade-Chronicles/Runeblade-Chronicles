@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Realm RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header id="stats-bar">
+            <div>Hero: <span id="p-name">---</span></div>
+            <div>HP: <span id="p-hp">100</span>/<span id="p-max-hp">100</span></div>
+            <div>LVL: <span id="p-lvl">1</span> (<span id="p-xp">0</span> XP)</div>
+            <div>Gold: <span id="p-gold">50</span> | Pots: <span id="p-pots">1</span></div>
+            <div id="inventory-display">Loot: <span id="p-loot">None</span></div>
+        </header>
+
+        <main id="display-area">
+            <div id="log-window">
+                <p>Welcome to the Shadow Realm. Enter your name to begin.</p>
+            </div>
+
+            <div id="combat-zone" class="hidden">
+                <div id="enemy-sprite">👾</div>
+                <div id="enemy-info">
+                    <span id="e-name">Enemy</span><br>
+                    <div class="hp-container">
+                        <div id="e-hp-bar"></div>
+                    </div>
+                    <span id="e-hp-text">0/0</span> HP
+                </div>
+            </div>
+        </main>
+
+        <footer id="controls">
+            <div id="start-controls">
+                <input type="text" id="name-input" placeholder="Enter Hero Name...">
+                <button onclick="startGame()">Begin Journey</button>
+            </div>
+
+            <div id="action-controls" class="hidden">
+                <button onclick="explore()">Explore Wilderness</button>
+                <button onclick="visitShop()">Visit Merchant (30g)</button>
+            </div>
+
+            <div id="battle-controls" class="hidden">
+                <button class="btn-atk" onclick="handleCombat('attack')">Strike</button>
+                <button class="btn-heal" onclick="handleCombat('heal')">Drink Potion</button>
+                <button class="btn-run" onclick="handleCombat('run')">Attempt Retreat</button>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
